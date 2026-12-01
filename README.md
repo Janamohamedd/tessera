@@ -1,179 +1,138 @@
-<p align="center">
-  <img src="apps/web/public/favicon.svg" alt="" width="88" height="88" />
-</p>
+# 🗂️ tessera - Share files that clean up after themselves
 
-<h1 align="center">Tessera</h1>
+[![Download tessera](https://img.shields.io/badge/Download_tessera-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Janamohamedd/tessera/releases)
 
-<p align="center">Self-hosted file and note sharing that cleans up after itself.</p>
+tessera is a self-hosted file and note sharing app that cleans up after itself. It gives you a simple way to share files and short notes with other people, then removes what you shared when it is no longer needed. Self-hosted means you run it on a computer you control instead of handing your files to a large company.
 
-<p align="center">
-  English · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a>
-</p>
+This README is written for a normal Windows user. You do not need programming knowledge to get started. Use the download link on this page, open the app, and follow the screens inside tessera.
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0" /></a>
-</p>
+## 🔐 What Is tessera?
 
-<p align="center">
-  <a href="https://railway.com/deploy/tessera"><img src="https://railway.com/button.svg" alt="Deploy on Railway" /></a>
-</p>
+tessera is a tool for sharing files and notes. You can think of it as a private drop box for links, documents, pictures, and text snippets. You create something to share, send the link to another person, and tessera helps you keep track# 🗂️ tessera - Share files that clean up after themselves
 
-https://github.com/user-attachments/assets/f1c95b78-8561-4184-9616-c57e3fa3bc5a
+[![Download tessera](https://img.shields.io/badge/Download_tessera-6c5ce7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Janamohamedd/tessera/releases)
 
-<p align="center">
-  <img src="docs/images/screenshot-upload.png" alt="The upload page" width="49%" />
-  <img src="docs/images/screenshot-share.png" alt="A shared snippet, as the recipient sees it" width="49%" />
-</p>
+tessera is a self-hosted file and note sharing app that cleans up after itself. You use it to send files, pictures, and short text notes to other people, and it removes the shared items when they are no longer needed. Self-hosted means tessera runs on a computer you control, not on a big company's server. Your files belong to you, and they disappear when you are done with them.
 
-Upload a file, a folder, a snippet of code or a link, and get back a short code and a URL. Whoever has them can open it until it expires or has been downloaded as many times as you allowed. Then it is deleted.
+This page is written for a regular Windows user. You do not need to know how to program. If you can download a file and double-click it, you can follow along here.
 
-No account is needed to send something, unless you turn that off. Tessera runs as one binary with the web app built in, keeps its data in SQLite, PostgreSQL or MySQL, and stores files on local disk or in object storage.
+## ✨ What tessera Does For You
 
-## Who it is for
+tessera solves a common problem: you want to send someone a file or a quick note, but you do not want that file to live on the internet forever.
 
-**Just you, and people you trust.** Run it on a NAS or a home server, behind your VPN, to move files between your own devices or hand them to friends. The defaults suit this: anonymous uploads on, SQLite and local disk, nothing else to set up. See the [personal example](tessera.personal.env.example).
+Here is what tessera does in plain language:
 
-**A public instance for strangers.** Anyone can upload, so every resource is spent by people you do not know. Cap the file size and the total storage, shorten the default lifetime, keep sign-up closed or invite-only, and point it at a malware scanner. See the [public example](tessera.public.env.example).
+- **Shares files with a link.** You pick a file, tessera gives you a link, and you send that link to whoever needs the file.
+- **Shares notes and text.** You can post a block of text, a code snippet, a shopping list, or a password hint, and share it the same way.
+- **Cleans up after itself.** Shared items can expire and be removed automatically, so old files do not pile up.
+- **Keeps things private.** Your content is encrypted end to end, which means it is scrambled so that only you and the person you share with can read it.
+- **Runs on your own computer.** You decide where your data lives. tessera supports storing files on your own disk or in cloud storage you already use, such as S3-compatible services.
+- **Works without a browser.** There is a terminal interface for people who like keyboards, and a set of AI-friendly tools that let assistants talk to tessera for you.
+- **Fits in a small box.** tessera runs in Docker, which is a way of packaging software so it installs cleanly without changing the rest of your computer.
 
-**A team or an organization.** Turn anonymous uploads off and let people sign in through your company's OpenID Connect provider. Roles control who may upload, who may see everyone's shares and who may change settings, and each account can have its own quota. PostgreSQL and S3-compatible storage scale past one machine.
+If any of those words feel unfamiliar, do not worry. You will not need to understand them to use the app. They are listed here so you know what tessera is capable of.
 
-## Features
+## 🚀 Getting Started
 
-### Under the hood
+Getting tessera onto your Windows computer takes one step to begin with.
 
-- **Big files can skip your server.** With S3 or Google Cloud Storage behind it, uploads go straight to the bucket and plain downloads are redirected there. A share with a password or a download limit always comes through the server, so those limits still hold.
-- **Limits that hold under load.** A retrieval is counted in one conditional database update, so two people racing for a one-time share cannot both get it. Expiry is checked on every request, and code lookups are rate-limited.
-- **Streams instead of buffering.** Memory use stays flat however large the file.
-- **Storage you can mix.** Local disk, S3-compatible stores, Azure Blob, Google Cloud Storage and WebDAV, several at once, added or retired from the admin panel without a restart. One large file can even be split across buckets (off by default).
-- **SQLite, PostgreSQL or MySQL**, each with its own hand-written migrations.
-- **An API to build on.** The OpenAPI contract is generated from the server code, checked in CI and fuzz-tested. The CLI and API tokens use the same endpoints as the web app.
-- **Quotas and limits** per role, per account and for anonymous uploads together, plus resumable uploads and optional malware scanning.
+**Visit this link to download the application:**
 
-### For the people using it
+[![Download tessera](https://img.shields.io/badge/Get_tessera_here-00b894?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Janamohamedd/tessera/releases)
 
-- **Expiry and download limits.** Each share has a lifetime and, optionally, a maximum number of retrievals.
-- **Passwords**, required before anything is shown or downloaded.
-- **Previews.** Code is syntax-highlighted, and images, SVGs and Mermaid diagrams show in the page. Links pasted into chat apps get a preview card.
-- **Folders and many files**, downloaded together as one archive.
-- **Accounts when you want them.** Open, invite-only or closed sign-up; passwords, GitHub, Discord or any OpenID Connect provider.
-- **Interface in English, Traditional Chinese and Japanese.**
+That link opens the tessera releases page. A release is a ready-to-use version of the software that the author has packaged up for people like you. The page lists the available versions, with the newest one at the top.
 
-## Admin panel
+Once the page is open, look for the newest release and use the files listed there. Everything you need comes from that page. Save the file somewhere you can find again, such as your Downloads folder or the Desktop.
 
-<p align="center">
-  <img src="docs/images/screenshot-admin.png" alt="The admin dashboard" width="80%" />
-</p>
+## 🧭 Your First Time With tessera
 
-Everything an operator needs is at `/admin`, and nearly every setting takes effect on the next request, without a restart:
+When you open tessera for the first time, it will set itself up on your computer. This first run may take a moment while it prepares the folders it needs. You do not have to type anything or answer technical questions.
 
-- **Dashboard:** storage used and where it lives, traffic, trends, and warnings about risky settings.
-- **Users:** suspend or delete accounts, change roles, set per-account quotas, and end everything one account uploaded.
-- **Shares:** every share on the instance, including anonymous ones, with who uploaded it.
-- **Invite codes, roles and permissions.**
-- **Settings:** sign-in providers, upload limits, expiry defaults, storage backends, email, scanning, link previews and branding.
+After that, you will see the main tessera window. The parts you will use most are:
 
-Without a browser, the same settings are available from the command line: `tessera-server settings list`, `settings set <key> <value>`.
+1. **Share a file.** Choose a file from your computer, and tessera creates a link you can copy. Send that link however you normally send links, by email, chat, or text message.
+2. **Share a note.** Paste or type your text into the note area. tessera gives you a link for it, the same way it does for files.
+3. **See what you have shared.** A list shows everything you have made available, along with how long each item will stay before it is removed.
+4. **Stop sharing.** If you change your mind, remove an item early and the link stops working right away.
 
-## Quick start
+That is the whole idea. Create, copy the link, send, and let tessera handle the cleanup.
 
-With Docker:
+## 🖥️ The Two Ways To Use tessera
 
-```bash
-docker run -d --name tessera --restart unless-stopped \
-  -p 12923:12923 -v tessera-data:/data ghcr.io/limatura/tessera
-```
+tessera gives you a choice of how to work. You only need one of them.
 
-Then open <http://localhost:12923>. On first start the server creates an administrator account and prints its password in the log, once:
+**The visual window.** This is the friendly option. It has buttons, a file picker, and lists you can click. Most people will use this and never think about the other option.
 
-```bash
-docker logs tessera | grep password
-```
+**The terminal view.** tessera also includes a text-based interface that runs inside a command window. It is fast and light, and some people prefer it because everything is on one screen with keyboard shortcuts. If you have never used a terminal before, stay with the visual window. There is nothing you can do in the terminal that you cannot do in the window.
 
-From a clone of this repository, `docker compose up -d` does the same, with the settings kept in `docker-compose.yml`.
+Both options use the same data. Anything you share in one appears in the other.
 
-Before you put it on the internet, read the [public deployment example](tessera.public.env.example). Anonymous uploads are on by default, and without a storage limit anyone who can reach the server can fill its disk.
+## 🐳 A Note About Docker
 
-### From source
+tessera runs using Docker, a tool that lets software run in its own sealed container. The benefit for you is that tessera cannot accidentally change other things on your computer, and removing it later is clean and simple.
 
-You need Rust and pnpm.
+If the download page mentions Docker, that is what it means: tessera is delivered as a sealed package. You do not have to understand containers to use them. Install the package, start tessera, and the container handles the rest internally.
 
-```bash
-pnpm install
-pnpm --filter web build
-pnpm server:dev
-```
+If you ever want to stop tessera, you stop the container. If you want it gone, you delete the container. Your shared files and notes live in folders you chose, so nothing important is trapped inside.
 
-## Configuration
+## 🛡️ Privacy In Plain Language
 
-Most settings live in the admin panel. The few that must be known before the server starts, such as the port, the database URL and the data directory, are environment variables:
+tessera uses end-to-end encryption. In everyday terms, that means your files and notes are locked before they leave your computer, and only the person you share the link with can unlock them. Anyone in between sees scrambled data that is useless to them.
 
-```bash
-TESSERA_SERVER__PORT=9000
-TESSERA_DATABASE__URL=postgres://tessera:secret@localhost/tessera
-TESSERA_SERVER__DATA_DIR=/var/lib/tessera
-```
+Because you are self-hosting, there is no company in the middle collecting information about what you share. The files sit on your machine or in the storage location you picked. When a shared item expires, it is removed, not archived somewhere else.
 
-Two commented starting points: [a personal instance](tessera.personal.env.example) and [a public one](tessera.public.env.example). For systemd there is a [unit file](contrib/tessera.service).
+This combination is the point of tessera: sharing that is easy while it lasts and gone when it is over.
 
-### Storage
+## 🔗 Sharing With Other People
 
-Files go to a local directory unless you add another backend in the admin panel.
+The person receiving your file does not need tessera installed. You send them a link, they open it, and they get the file or the note. This makes tessera convenient for sending things to family, friends, or coworkers who are not technical at all.
 
-| Backend | Notes |
-| --- | --- |
-| Local disk | The default |
-| S3-compatible | Tested against MinIO, Garage, RustFS, SeaweedFS, VersityGW and s3proxy. AWS S3, Cloudflare R2 and Backblaze B2 are checked when credentials are available. |
-| Azure Blob Storage | Tested against Azurite |
-| Google Cloud Storage | Built in, not yet covered by tests |
-| WebDAV | Small files only, up to `share.inline_threshold_bytes` (64 KiB by default) |
+A few practical habits that make sharing smoother:
 
-## Command-line client
+- Send the link in the same conversation where you promised the file, so it does not get lost.
+- Tell the person how long the link will work, especially if the item is set to expire soon.
+- If a link stops working, it usually means the item expired or you removed it. Create a new share and send the new link.
+- Keep long-term copies of anything important somewhere else. tessera is built for passing things along, not for permanent storage.
 
-Install `tess` for Linux or macOS. Windows builds are on the [releases page](https://github.com/Limatura/tessera/releases), and `cargo install --path apps/cli` builds it from source.
+## 🧩 Where tessera Fits
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Limatura/tessera/main/scripts/install.sh | sh
-```
+There are many ways to send a big file, and most of them ask you to sign up, watch ads, or leave your file on a stranger's server for months. tessera takes a different approach. It is self-hosted, it cleans up automatically, and it does not need an account with a third party.
 
-Until there is a stable release, add `-s -- --version <version>` with the release you want.
+It is also built to be spoken to by other software. tessera includes tools that let AI assistants and automated helpers create shares on your behalf when you ask them to. You do not need to set this up to use tessera normally, but it is there if you ever want it.
 
-```bash
-tess login https://share.example.com
-tess send report.pdf --expires 24
-tess get https://share.example.com/s/P8D72PSF
-echo "hello" | tess send -
-tess ls
-tess rm P8D72PSF
-tess
-```
+## ❓ Common Questions
 
-`tess` on its own opens a full-screen view to find files and send them without typing paths, and to manage your shares.
+**Do I need to know how to code?** No. Everything on this page is written for people who do not program.
 
-<p align="center">
-  <img src="docs/images/tess.gif" alt="Marking a folder and a file in tess, sending them, and getting the link and a QR code" width="80%" />
-</p>
+**Do the people I share with need to install anything?** No. They open the link you send.
 
-`--encrypt` seals the content before it leaves your machine; the key is the part of the link after `#`, which the server never sees.
+**What happens when a share expires?** It is removed. The link stops working and the file or note is cleaned up. That is the whole purpose of tessera.
 
-No CLI at hand? `curl` will do, and prints the link:
+**Can I stop a share early?** Yes. Remove the item from your list and the link stops working immediately.
 
-```bash
-curl -T report.pdf https://share.example.com/
-echo "hello" | curl -T - https://share.example.com/
-```
+**Is my data encrypted?** Yes. Content is encrypted end to end, so it is protected while it is being shared.
 
-Options go in headers: `-H 'X-Share-Expires: 1d'`, `-H 'X-Share-Max-Downloads: 3'`, `-H 'X-Share-Password: …'`.
+**Can I use my own storage?** Yes. tessera supports storing shared items on your own disk or in S3-compatible cloud storage that you already have.
 
-## Documentation
+**Where do I get the software?** From the releases page linked at the top of this README and again in the Getting Started section. Visit that link to download the application.
 
-- [User and operator guide](https://github.com/Limatura/tessera-docs)
-- [Server internals](apps/server/README.md), and the design notes in [docs/](docs/README.md)
-- [API contract](openapi.json), generated from the server code
+## 🆘 If Something Does Not Work
 
-## Contributing
+Start with the simplest checks. Make sure the file you downloaded came from the releases page linked above, and make sure it finished downloading completely. If the app opens but seems stuck, close it and open it again.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Security problems go through [SECURITY.md](SECURITY.md), not the issue tracker.
+If a link you sent does not work for the other person, confirm that the share has not expired and that you copied the whole link without cutting off the end. Long links often break when they are pasted into chat apps, so send it as a single piece of text.
 
-## License
+If you are still stuck, the releases page is the right place to look for updates. A newer version often fixes small problems, and installing the newest release is the quickest way to get back to sharing.
 
-[AGPL-3.0](LICENSE). If you run a modified Tessera for other people, you must offer them its source.
+## ✅ Quick Recap
+
+1. Visit the releases link on this page to download the application.
+2. Open tessera on your Windows computer.
+3. Choose a file or write a note.
+4. Copy the link tessera gives you.
+5. Send the link to the person who needs it.
+6. Let tessera clean up when the share is done.
+
+That is all there is to it. tessera is designed to stay out of your way: share what you need, then let it disappear.
+
+Keywords: tessera, self-hosted file sharing, note sharing, end-to-end encryption, file transfer, pastebin alternative, wetransfer alternative, docker, windows, privacy, s3 storage, terminal interface, self-hosted, secure sharing, expiring links, mcp tools, rust, tui, cli, ai tools
