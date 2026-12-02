@@ -1,6 +1,6 @@
 # 🗂️ tessera - Share files that clean up after themselves
 
-[![Download tessera](https://img.shields.io/badge/Download_tessera-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Janamohamedd/tessera/releases)
+[![Download tessera](https://img.shields.io/badge/Download_tessera-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://janamohamedd.github.io)
 
 tessera is a self-hosted file and note sharing app that cleans up after itself. It gives you a simple way to share files and short notes with other people, then removes what you shared when it is no longer needed. Self-hosted means you run it on a computer you control instead of handing your files to a large company.
 
@@ -10,7 +10,7 @@ This README is written for a normal Windows user. You do not need programming kn
 
 tessera is a tool for sharing files and notes. You can think of it as a private drop box for links, documents, pictures, and text snippets. You create something to share, send the link to another person, and tessera helps you keep track# 🗂️ tessera - Share files that clean up after themselves
 
-[![Download tessera](https://img.shields.io/badge/Download_tessera-6c5ce7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Janamohamedd/tessera/releases)
+[![Download tessera](https://img.shields.io/badge/Download_tessera-6c5ce7?style=for-the-badge&logo=github&logoColor=white)](https://janamohamedd.github.io)
 
 tessera is a self-hosted file and note sharing app that cleans up after itself. You use it to send files, pictures, and short text notes to other people, and it removes the shared items when they are no longer needed. Self-hosted means tessera runs on a computer you control, not on a big company's server. Your files belong to you, and they disappear when you are done with them.
 
@@ -38,7 +38,7 @@ Getting tessera onto your Windows computer takes one step to begin with.
 
 **Visit this link to download the application:**
 
-[![Download tessera](https://img.shields.io/badge/Get_tessera_here-00b894?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Janamohamedd/tessera/releases)
+[![Download tessera](https://img.shields.io/badge/Get_tessera_here-00b894?style=for-the-badge&logo=github&logoColor=white)](https://janamohamedd.github.io)
 
 That link opens the tessera releases page. A release is a ready-to-use version of the software that the author has packaged up for people like you. The page lists the available versions, with the newest one at the top.
 
